@@ -1,0 +1,20 @@
+# x86_64 NVIDIA CUDA vLLM image for Uzhi-OCR Prism 3.2 (1.2B BF16, Apache-2.0)
+# Bakes in the self-contained Qwen2.5-VL -> Qwen3 decoder bridge (zero external plugins).
+ARG BASE_IMAGE=vllm/vllm-openai:v0.11.2
+FROM ${BASE_IMAGE}
+
+WORKDIR /opt/uzhi-ocr
+
+COPY scripts/patch_teleocr_vllm.py /opt/uzhi-ocr/patch_teleocr_vllm.py
+COPY docker/entrypoint_vllm_nvidia.sh /opt/uzhi-ocr/entrypoint.sh
+
+RUN python3 /opt/uzhi-ocr/patch_teleocr_vllm.py && chmod +x /opt/uzhi-ocr/entrypoint.sh
+
+ENV UZHI_OCR_MODEL=Uzhi-AI/Uzhi-OCR-Prism-3.2 \
+    UZHI_OCR_MODEL_NAME=uzhi-ocr-prism-3.2 \
+    UZHI_OCR_VLLM_PORT=8095 \
+    UZHI_OCR_MAX_MODEL_LEN=16384 \
+    UZHI_OCR_GPU_UTIL=0.85
+
+EXPOSE 8095
+ENTRYPOINT ["/opt/uzhi-ocr/entrypoint.sh"]

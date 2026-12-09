@@ -1,0 +1,21 @@
+# ARM64 Huawei Ascend vLLM image for Uzhi-OCR-Prism 3.2 (1.2B BF16, Apache-2.0)
+# Shares the exact same safetensors weights as NVIDIA CUDA (zero weight conversion).
+ARG BASE_IMAGE=quay.io/ascend/vllm-ascend:v0.23.0
+FROM ${BASE_IMAGE}
+
+WORKDIR /opt/uzhi-ocr
+
+COPY scripts/patch_teleocr_vllm.py /opt/uzhi-ocr/patch_teleocr_vllm.py
+COPY docker/entrypoint_vllm_ascend.sh /opt/uzhi-ocr/entrypoint.sh
+
+RUN TORCH_DEVICE_BACKEND_AUTOLOAD=0 python3 /opt/uzhi-ocr/patch_teleocr_vllm.py && chmod +x /opt/uzhi-ocr/entrypoint.sh
+
+ENV UZHI_OCR_MODEL=/models/Uzhi-OCR-Prism-3.2 \
+    UZHI_OCR_MODEL_NAME=uzhi-ocr-prism-3.2 \
+    UZHI_OCR_VLLM_PORT=8095 \
+    UZHI_OCR_MAX_MODEL_LEN=16384 \
+    UZHI_OCR_NPU_UTIL=0.85 \
+    UZHI_OCR_ENFORCE_EAGER=1
+
+EXPOSE 8095
+ENTRYPOINT ["/opt/uzhi-ocr/entrypoint.sh"]

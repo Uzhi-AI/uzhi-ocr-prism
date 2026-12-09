@@ -1,0 +1,64 @@
+# Huawei Ascend NPU (ARM64) Docker Compose stack for Uzhi-OCR-Prism 3.2
+# Shares the exact same safetensors weights as NVIDIA CUDA (zero weight conversion).
+# Exposes the canonical HTTP API (`POST /parse`, `GET /health`) on :18090.
+services:
+  uzhi-ocr-vllm:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.vllm-ascend
+      args:
+        BASE_IMAGE: ${UZHI_OCR_ASCEND_BASE_IMAGE:-quay.io/ascend/vllm-ascend:v0.23.0}
+    image: ${UZHI_OCR_VLLM_ASCEND_IMAGE:-uzhi-ocr-prism-vllm-ascend:3.2-arm64}
+    container_name: uzhi-ocr-vllm-ascend
+    restart: unless-stopped
+    ipc: host
+    devices:
+      - /dev/davinci${ASCEND_DAVINCI_ID:-0}:/dev/davinci${ASCEND_DAVINCI_ID:-0}
+      - /dev/davinci_manager:/dev/davinci_manager
+      - /dev/devmm_svm:/dev/devmm_svm
+      - /dev/hisi_hdc:/dev/hisi_hdc
+    environment:
+      - ASCEND_RT_VISIBLE_DEVICES=${ASCEND_RT_VISIBLE_DEVICES:-0}
+      - UZHI_OCR_MODEL=/models/Uzhi-OCR-Prism-3.2
+      - UZHI_OCR_MODEL_NAME=${UZHI_OCR_MODEL_NAME:-uzhi-ocr-prism-3.2}
+      - UZHI_OCR_MAX_MODEL_LEN=${UZHI_OCR_MAX_MODEL_LEN:-16384}
+      - UZHI_OCR_NPU_UTIL=${UZHI_OCR_NPU_UTIL:-0.85}
+      - UZHI_OCR_ENFORCE_EAGER=${UZHI_OCR_ENFORCE_EAGER:-1}
+    volumes:
+      - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+      - ${UZHI_OCR_MODEL_DIR:-/models/Uzhi-OCR-Prism-3.2}:/models/Uzhi-OCR-Prism-3.2:ro
+    ports:
+      - "127.0.0.1:${UZHI_OCR_VLLM_PORT:-8095}:8095"
+
+  uzhi-ocr-serve:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.serve
+      args:
+        BASE_IMAGE: ${UZHI_OCR_SERVE_BASE_IMAGE:-python:3.11-slim-bookworm}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    image: ${UZHI_OCR_SERVE_IMAGE:-uzhi-ocr-prism-serve:3.2-arm64}
+    container_name: uzhi-ocr-serve
+    restart: unless-stopped
+    depends_on:
+      - uzhi-ocr-vllm
+    environment:
+      - UZHI_OCR_VLLM_URL=http://uzhi-ocr-vllm:8095/v1
+      - UZHI_OCR_MODEL_NAME=${UZHI_OCR_MODEL_NAME:-uzhi-ocr-prism-3.2}
+      - UZHI_OCR_PORT=18090
+      - UZHI_OCR_SERVE_API_TOKEN=${UZHI_OCR_SERVE_API_TOKEN:-}
+      - UZHI_OCR_MAX_UPLOAD_BYTES=${UZHI_OCR_MAX_UPLOAD_BYTES:-104857600}
+      - UZHI_OCR_VLM_CONCURRENCY=${UZHI_OCR_VLM_CONCURRENCY:-32}
+      - UZHI_OCR_PAGE_WORKERS=${UZHI_OCR_PAGE_WORKERS:-12}
+      - UZHI_OCR_MAX_INFLIGHT_PAGES=${UZHI_OCR_MAX_INFLIGHT_PAGES:-24}
+      - UZHI_OCR_MAX_RENDER_EDGE=${UZHI_OCR_MAX_RENDER_EDGE:-4096}
+      - UZHI_OCR_DEFAULT_DPI=${UZHI_OCR_DEFAULT_DPI:-150}
+      - UZHI_OCR_ENABLE_TABLE_SEMANTICS=${UZHI_OCR_ENABLE_TABLE_SEMANTICS:-true}
+      - UZHI_OCR_ENABLE_PAGE_FAULT_ISOLATION=${UZHI_OCR_ENABLE_PAGE_FAULT_ISOLATION:-true}
+      - UZHI_OCR_ENABLE_SCRIPT_CONSISTENCY_GUARD=${UZHI_OCR_ENABLE_SCRIPT_CONSISTENCY_GUARD:-true}
+      - UZHI_OCR_ENABLE_AUTO_DESKEW=${UZHI_OCR_ENABLE_AUTO_DESKEW:-false}
+      - UZHI_OCR_ENABLE_TTS=${UZHI_OCR_ENABLE_TTS:-false}
+      - UZHI_OCR_CHART_LORA_MODEL=${UZHI_OCR_CHART_LORA_MODEL:-}
+      - UZHI_OCR_DIAGRAM_LORA_MODEL=${UZHI_OCR_DIAGRAM_LORA_MODEL:-}
+    ports:
+      - "127.0.0.1:${UZHI_OCR_PORT:-18090}:18090"

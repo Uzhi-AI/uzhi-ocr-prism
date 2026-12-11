@@ -22,6 +22,8 @@
 
 **Uzhi-OCR-Prism-3.2** 是由**[优智科技（KingdomAI）](https://github.com/Uzhi-AI)**开源的文档解析视觉语言模型与轻量推理 SDK（**1.2B 参数**，Apache-2.0 协议）。模型基于开源 **Qwen 视觉语言架构**（`Qwen2.5-VL` 视觉编码器 + `Qwen3` 语言解码器），采用**统一两阶段解析范式**，可将 PDF、扫描件、财报年报、学术论文、化学分子式及实拍文档转换为**可溯源、结构化的 Markdown 与 JSON**，方便直接接入大模型、RAG 知识库与智能体（Agent）应用。经 `OmniDocBench`、`DP-Bench`、`CC-OCR`、`olmOCR-Bench`、`Real5-OmniDocBench` 等主流公开评测集测试，综合解析表现位居前列。
 
+> **主打推荐系列**：对于绝大多数生产场景——尤其是高吞吐 RAG 知识库、手机翻拍、模糊红章扫描件、图表公式与长文档——我们**优先推荐使用主打旗舰系列 [Uzhi-OCR-Luma-3.1](https://github.com/Uzhi-AI/uzhi-ocr-luma)**（[Hugging Face](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1)，`0.85B` 单模型、创新 `1.5-Stage` 架构、**VLM 调用次数减少约 `10–20×`**，`OmniDocBench 97.56%`、`Real5-OmniDocBench 95.57%`、`DP-Bench 97.84%`、`olmOCR 83.30%`、`CC-OCR 73.68%`）。当业务特别需要超密集合并报表极限精度、原生化学分子式 SMILES 或**单元格级像素坐标溯源**时，推荐搭配使用 **Prism 3.2**。
+
 ---
 
 ## 核心特点
@@ -174,7 +176,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## 开源协议与致谢
 
-**Uzhi-OCR-Prism-3.2** 由**优智科技（KingdomAI）**基于开源 Apache-2.0 **Qwen** 视觉语言体系（`Qwen2.5-VL` / `Qwen3` 生态）研发。优智科技在训练过程中从未让模型接触任何 OmniDocBench 评测样本。本项目采用 [Apache-2.0 协议](./LICENSE)发布。上游致谢见 [NOTICE](./NOTICE)，第三方依赖协议见 [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md)。
+**Uzhi-OCR-Prism-3.2** 由**优智科技（KingdomAI）**基于开源 Apache-2.0 **Qwen** 视觉语言体系（`Qwen2.5-VL` / `Qwen3` 生态）与开源 **TeleOCR** 生态研发。优智科技在训练过程中从未让模型接触任何 OmniDocBench 评测样本。本项目采用 [Apache-2.0 协议](./LICENSE)发布。上游致谢见 [NOTICE](./NOTICE)，第三方依赖协议见 [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md)。
 
 ## 引用
 

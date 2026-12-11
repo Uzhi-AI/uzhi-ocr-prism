@@ -22,6 +22,8 @@ English | [简体中文](./README_zh-CN.md)
 
 **Uzhi-OCR-Prism-3.2** is an open-source **1.2B-parameter Apache-2.0** document parsing vision-language model and lightweight inference SDK developed by **[KingdomAI (优智科技)](https://github.com/Uzhi-AI)**. Built on the open-source **Qwen vision-language architecture** (`Qwen2.5-VL` vision encoder + `Qwen3` language decoder) with a **unified two-stage parsing design**, Prism converts PDFs, scans, financial filings, academic papers, chemical formulas, and document photos into **traceable, structured Markdown and JSON** — ready for LLMs, RAG knowledge bases, and agentic applications. Evaluated across major public benchmarks (`OmniDocBench`, `DP-Bench`, `CC-OCR`, `olmOCR-Bench`, `Real5-OmniDocBench`), Prism 3.2 ranks among the top tier across key dimensions.
 
+> **Recommended Flagship Series**: For most production workloads — including high-throughput RAG, mobile camera photos, blurred/red-stamped scans, charts, and long PDFs — we recommend starting with our flagship **[Uzhi-OCR-Luma-3.1](https://github.com/Uzhi-AI/uzhi-ocr-luma)** ([Hugging Face](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1), `0.85B`, innovative `1.5-Stage` with **`10–20×` fewer VLM calls**, `OmniDocBench 97.56%`, `Real5-OmniDocBench 95.57%`, `DP-Bench 97.84%`, `olmOCR 83.30%`, `CC-OCR 73.68%`). Choose **Prism 3.2** as your specialist companion when you specifically need peak ultra-dense merged-table accuracy, native chemical SMILES, or **cell-level pixel traceability**.
+
 ---
 
 ## Key Features
@@ -172,7 +174,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## License & Acknowledgements
 
-**Uzhi-OCR-Prism-3.2** is developed and maintained by **KingdomAI (优智科技)** based on the open-source Apache-2.0 **Qwen** vision-language architecture (`Qwen2.5-VL` / `Qwen3` ecosystem). No OmniDocBench evaluation samples were included in KingdomAI's training data. Released under the [Apache-2.0 License](./LICENSE). See [NOTICE](./NOTICE) and [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md) for attributions and dependency licenses.
+**Uzhi-OCR-Prism-3.2** is developed and maintained by **KingdomAI (优智科技)** based on the open-source Apache-2.0 **Qwen** vision-language architecture (`Qwen2.5-VL` / `Qwen3` ecosystem) and the open-source **TeleOCR** ecosystem. No OmniDocBench evaluation samples were included in KingdomAI's training data. Released under the [Apache-2.0 License](./LICENSE). See [NOTICE](./NOTICE) and [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md) for attributions and dependency licenses.
 
 ## Citation
 

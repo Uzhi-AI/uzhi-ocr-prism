@@ -35,6 +35,8 @@ tags:
 - **GitHub**: [https://github.com/Uzhi-AI/uzhi-ocr-prism](https://github.com/Uzhi-AI/uzhi-ocr-prism) · **Org**: [https://github.com/Uzhi-AI](https://github.com/Uzhi-AI)
 - **Hugging Face**: [https://huggingface.co/Uzhi-AI/Uzhi-OCR-Prism-3.2](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Prism-3.2) · **ModelScope**: [https://modelscope.cn/models/Uzhi-AI/Uzhi-OCR-Prism-3.2](https://modelscope.cn/models/Uzhi-AI/Uzhi-OCR-Prism-3.2)
 
+> **Recommended Flagship Series**: For most real-world workloads (high-throughput RAG, mobile camera photos, blurred/red-stamped scans, charts, and long PDFs), we recommend starting with our flagship **[Uzhi-OCR-Luma-3.1](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1)** ([GitHub](https://github.com/Uzhi-AI/uzhi-ocr-luma), `0.85B`, `1.5-Stage` with **`10–20×` fewer VLM calls**, `OmniDocBench 97.56%`, `Real5-OmniDocBench 95.57%`, `DP-Bench 97.84%`). Use **Prism 3.2** when you specifically need ultra-dense merged-table precision, chemical SMILES, or **cell-level pixel traceability**.
+
 ---
 
 ## Key Features
@@ -135,4 +137,4 @@ print(decoded)
 sha256sum -c SHA256SUMS.txt
 ```
 
-Apache-2.0. **Uzhi-OCR-Prism-3.2** is developed by **KingdomAI (优智科技)** based on the open-source Apache-2.0 **Qwen** vision-language architecture (`Qwen2.5-VL` / `Qwen3` ecosystem). No OmniDocBench samples were included in KingdomAI's training data. All runtime dependencies use permissive licenses (`Apache-2.0`, `BSD-3-Clause`, `MIT`, `HPND`) with zero GPL/AGPL dependencies (see [THIRD_PARTY_LICENSES.md](https://github.com/Uzhi-AI/uzhi-ocr-prism/blob/main/THIRD_PARTY_LICENSES.md)).
+Apache-2.0. **Uzhi-OCR-Prism-3.2** is developed by **KingdomAI (优智科技)** based on the open-source Apache-2.0 **Qwen** vision-language architecture (`Qwen2.5-VL` / `Qwen3` ecosystem) and the open-source **TeleOCR** ecosystem. No OmniDocBench samples were included in KingdomAI's training data. All runtime dependencies use permissive licenses (`Apache-2.0`, `BSD-3-Clause`, `MIT`, `HPND`) with zero GPL/AGPL dependencies (see [THIRD_PARTY_LICENSES.md](https://github.com/Uzhi-AI/uzhi-ocr-prism/blob/main/THIRD_PARTY_LICENSES.md)).

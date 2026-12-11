@@ -49,7 +49,14 @@ tags:
 
 ## Public Benchmarks & Evaluation
 
-Evaluated on official datasets with unmodified official scripts across `OmniDocBench`, `DP-Bench`, `CC-OCR`, `olmOCR-Bench`, and `Real5-OmniDocBench`, **Uzhi-OCR-Prism-3.2** ranks among the top tier across key dimensions. End-to-end OmniDocBench evaluation scripts (`scripts/eval_omnidocbench.py`, `scripts/score_omnidocbench.sh`) and full reproduction steps are provided in [docs/evaluation.md](https://github.com/Uzhi-AI/uzhi-ocr-prism/blob/main/docs/evaluation.md).
+In reproducible internal self-evaluations using unmodified official datasets and scoring scripts, **Uzhi-OCR-Prism-3.2 (`1.2B`, Unified Two-Stage)** achieves:
+
+- **`OmniDocBench v1.6_full` (1,651 pages, Official Visual CDM)**: **`97.78%`** Overall (`Text Edit 0.0273`, `Formula CDM 97.95%`, `Table TEDS 97.93%`, `Table Struct TEDS-S 98.95%`, `Reading Order 0.1177`).
+- **`DP-Bench` (200 pages)**: **`97.27%`** Text NID (`Table TEDS 96.83%`, `Table Struct TEDS-S 97.44%`).
+- **`CC-OCR Doc` (800 images, 10 subsets)**: **`69.01%`** overall average across all 10 subsets (including native chemical SMILES).
+- **`olmOCR-Bench` / `Real5-OmniDocBench` / Domain Sets**: **`80.75%`** Macro on `olmOCR-Bench` (1,403 PDFs), **`89.97%`** on `Real5-OmniDocBench` (243 pages), **`91.38%`** on `Wild-1,350`, **`93.02%`** NumF1 on `FinBlur-40`, and **`91.71%`** on `FinChart-60` (chart plugin).
+
+End-to-end OmniDocBench evaluation scripts (`scripts/eval_omnidocbench.py`, `scripts/score_omnidocbench.sh`) and full reproduction steps are provided in [docs/evaluation.md](https://github.com/Uzhi-AI/uzhi-ocr-prism/blob/main/docs/evaluation.md).
 
 ---
 
@@ -58,7 +65,7 @@ Evaluated on official datasets with unmodified official scripts across `OmniDocB
 | Model | Architecture | Positioning | Status |
 | :--- | :--- | :--- | :---: |
 | **[Uzhi-OCR-Prism-3.2](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Prism-3.2)** | Unified Two-Stage VLM | High-precision document parsing: general documents, complex tables, formulas, chemical SMILES & domain customization | **Released Now** |
-| **Uzhi-OCR-Luma** | Single-Pass VLM | Direct single-stage output for high-throughput and real-world photo document parsing | *Coming Soon* |
+| **[Uzhi-OCR-Luma-3.1](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1)** | Innovative `1.5-Stage` VLM (`0.85B`) | Low-call (`10–20×` fewer VLM calls), anti-degradation (`Real5-OmniDocBench 95.57%`), charts & high-throughput RAG | **Released Now** |
 | **Uzhi-OCR-Zero** | Pure-CPU / Zero-GPU Engine | Zero-GPU cross-platform parser natively supporting **both born-digital PDFs and scanned documents** | *Coming Soon* |
 
 ---

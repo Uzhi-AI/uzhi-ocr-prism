@@ -56,14 +56,14 @@ Explore the full Apache-2.0 lineup at **[github.com/Uzhi-AI](https://github.com/
 | Model | Architecture | Positioning | Status |
 | :--- | :--- | :--- | :---: |
 | **[Uzhi-OCR-Prism-3.2](https://github.com/Uzhi-AI/uzhi-ocr-prism)** ([Weights](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Prism-3.2)) | Unified Two-Stage VLM (`1.2B`) | **Peak Complex-Table & Born-Digital Precision**: general documents, ultra-dense merged tables, **cell-level pixel coordinates & 14-class semantics**, formulas, chemical SMILES & domain customization | **Released Now** |
-| **[Uzhi-OCR-Luma-3.1](https://github.com/Uzhi-AI/uzhi-ocr-luma)** ([Weights](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1)) | Innovative `1.5-Stage` VLM (`0.85B`, Single-Model) | **Speed, Anti-Degradation, Finance, Chart & Value Champion**: up to `10×+` faster than 2-stage (`1.00×` VLM call on routine pages, switchable `pure_1pass`), mobile photos, skewed/blurry/red-stamped scans, charts & high-throughput RAG | **Released Now** |
+| **[Uzhi-OCR-Luma-3.1](https://github.com/Uzhi-AI/uzhi-ocr-luma)** ([Weights](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1)) | Innovative `1.5-Stage` VLM (`0.85B`, Single-Model) | **Low-Call, Anti-Degradation, Finance, Chart & Value Champion**: `10–20×` fewer VLM calls than 2-stage (`1.00×` VLM call on routine pages, switchable `pure_1pass`), mobile photos, skewed/blurry/red-stamped scans, charts & high-throughput RAG | **Released Now** |
 | **Uzhi-OCR-Zero** | Pure-CPU / Zero-GPU Engine | Zero-GPU cross-platform parser natively supporting **both born-digital PDFs and scanned documents** | *Coming Soon* |
 
 ### How to Choose: `Prism 3.2 (1.2B)` vs `Luma 3.1 (0.85B)`
 
 | Dimension | **Uzhi-OCR-Prism-3.2 (`1.2B`, Unified `2-Stage`)** | **Uzhi-OCR-Luma-3.1 (`0.85B`, Innovative `1.5-Stage`)** |
 | :--- | :--- | :--- |
-| **Core Strength** | Peak accuracy on **born-digital precision PDFs**, ultra-dense merged tables, multi-column academic precision & **chemical SMILES** | **Up to `10×+` faster** (`1.00×` VLM call on routine pages, switchable `pure_1pass`), leading on **mobile camera photos, skewed/curved/blurry/red-stamped scans, charts, long PDFs & multi-script/handwriting** |
+| **Core Strength** | Peak accuracy on **born-digital precision PDFs**, ultra-dense merged tables, multi-column academic precision & **chemical SMILES** | **`10–20×` fewer VLM calls** (`1.00×` VLM call on routine pages, switchable `pure_1pass`), leading on **mobile camera photos, skewed/curved/blurry/red-stamped scans, charts, long PDFs & multi-script/handwriting** |
 | **Traceability** | **Block-level + cell-level pixel coordinates**, multi-level headers & 14-class structured cell semantics (`tables_structured`) | Clean Markdown + HTML tables + LaTeX + **block-level 4-corner coordinates & reading order** |
 | **Best-Fit Scenarios** | Financial statements & prospectuses needing maximum table TEDS, **cell-level click-to-highlight audit UIs**, structured table database ingestion & chemical documents | High-throughput enterprise RAG & knowledge bases, smartphone photos, blurred/stamped scans, charts/diagrams, contracts, research reports & large batch PDF processing |
 
@@ -123,9 +123,14 @@ curl -X POST http://127.0.0.1:18090/parse \
 
 ## Public Benchmarks & OmniDocBench Evaluation
 
-Tested on official datasets with unmodified official evaluation scripts across `OmniDocBench`, `DP-Bench`, `CC-OCR`, `olmOCR-Bench`, and `Real5-OmniDocBench`, **Uzhi-OCR-Prism-3.2** ranks among the top tier in overall accuracy, complex table reconstruction, mathematical formulas, reading order, and degraded scan stability.
+In reproducible internal self-evaluations using unmodified official datasets and scoring scripts, **Uzhi-OCR-Prism-3.2 (`1.2B`, Unified Two-Stage)** achieves the following results:
 
-> We do not list head-to-head comparison scoreboards against peer models here; authoritative comparative results are best produced by independent benchmark maintainers and community evaluations.
+- **Comprehensive Document Parsing (`OmniDocBench v1.6_full`, 1,651 pages, Official Visual CDM)**: **`97.78%`** Overall (`Text Edit 0.0273`, `Formula CDM 97.95%`, `Table TEDS 97.93%`, `Table Struct TEDS-S 98.95%`, `Reading Order 0.1177`).
+- **Complex Multi-Column Layouts (`DP-Bench`, 200 pages)**: **`97.27%`** Text NID (`Table TEDS 96.83%`, `Table Struct TEDS-S 97.44%`).
+- **Scans, Multi-Script & Chemical SMILES (`CC-OCR Doc`, 800 images, 10 subsets)**: **`69.01%`** overall average across all 10 subsets (including native chemical SMILES).
+- **Long PDFs & Degraded Scans**: **`80.75%`** Macro on `olmOCR-Bench` (1,403 PDFs), **`89.97%`** on `Real5-OmniDocBench` (243 pages), **`91.38%`** on `Wild-1,350`, **`93.02%`** NumF1 on `FinBlur-40`, and **`91.71%`** on `FinChart-60` (chart plugin).
+
+> These figures reflect our internal cold-start reproductions with unmodified official evaluation scripts. Authoritative comparative leaderboard rankings are best produced by independent benchmark maintainers and community evaluations.
 
 ### Reproduce OmniDocBench (`1,651` Pages)
 

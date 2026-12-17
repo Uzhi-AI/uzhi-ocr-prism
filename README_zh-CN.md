@@ -22,7 +22,7 @@
 
 **Uzhi-OCR-Prism-3.2** 是由**[优智科技（KingdomAI）](https://github.com/Uzhi-AI)**开源的文档解析视觉语言模型与轻量推理 SDK（**1.2B 参数**，Apache-2.0 协议）。模型基于开源 **Qwen 视觉语言架构**（`Qwen2.5-VL` 视觉编码器 + `Qwen3` 语言解码器），采用**统一两阶段解析范式**，可将 PDF、扫描件、财报年报、学术论文、化学分子式及实拍文档转换为**可溯源、结构化的 Markdown 与 JSON**，方便直接接入大模型、RAG 知识库与智能体（Agent）应用。经 `OmniDocBench`、`DP-Bench`、`CC-OCR`、`olmOCR-Bench`、`Real5-OmniDocBench` 等主流公开评测集测试，综合解析表现位居前列。
 
-> **主打推荐系列**：对于绝大多数生产场景——尤其是高吞吐 RAG 知识库、手机翻拍、模糊红章扫描件、图表公式与长文档——我们**优先推荐使用主打旗舰系列 [Uzhi-OCR-Luma-3.1](https://github.com/Uzhi-AI/uzhi-ocr-luma)**（[Hugging Face](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1)，`0.85B` 单模型、创新 `1.5-Stage` 架构、**VLM 调用次数减少约 `10–20×`**，`OmniDocBench 97.56%`、`Real5-OmniDocBench 95.57%`、`DP-Bench 97.84%`、`olmOCR 83.30%`、`CC-OCR 73.68%`）。当业务特别需要超密集合并报表极限精度、原生化学分子式 SMILES 或**单元格级像素坐标溯源**时，推荐搭配使用 **Prism 3.2**。
+> **主打推荐系列**：对于绝大多数生产场景——尤其是高吞吐 RAG 知识库、手机翻拍、模糊红章扫描件、图表公式与长文档——我们**优先推荐使用主打旗舰系列 [Uzhi-OCR-Luma-3.1](https://github.com/Uzhi-AI/uzhi-ocr-luma)**（[Hugging Face](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1)，`0.85B` 单模型、创新 `1.5-Stage` 架构、**VLM 调用次数减少约 `10–20×`**，`OmniDocBench 97.52%（官方主榜 #1）`、`Real5-OmniDocBench 95.57%`、`DP-Bench 98.04%`、`olmOCR 83.30%`、`CC-OCR 73.68%`）。当业务特别需要超密集合并报表极限精度、原生化学分子式 SMILES 或**单元格级像素坐标溯源**时，推荐搭配使用 **Prism 3.2**。
 
 ---
 
@@ -127,7 +127,7 @@ curl -X POST http://127.0.0.1:18090/parse \
 
 基于官方数据集与未修改官方评测脚本的内部冷启动复现自测，**Uzhi-OCR-Prism-3.2（`1.2B`，统一两阶段）**核心指标如下：
 
-- **通用全要素综合解析（`OmniDocBench v1.6_full`，1,651 页，官方 Visual CDM）**：综合 Overall **`97.78%`**（正文编辑距离 `0.0273`、公式 CDM `97.95%`、复杂表格 TEDS **`97.93%`**、表格结构 TEDS-S **`98.95%`**、阅读顺序 `0.1177`）。
+- **通用全要素综合解析（`OmniDocBench v1.6_full`，1,651 页，官方维护团队独立复测确认 [Issue #288](https://github.com/opendatalab/OmniDocBench/issues/288)）**：综合 Overall **`97.79%`**（`97.7910%`；正文编辑距离 `0.0276`、公式 CDM `98.29%`、复杂表格 TEDS **`97.85%`**、表格结构 TEDS-S **`98.77%`**、阅读顺序 `0.1177`）。
 - **复杂多栏排版（`DP-Bench`，200 页）**：文本 NID **`97.27%`**（表格 TEDS `96.83%`、表格结构 TEDS-S `97.44%`）。
 - **多方向扫描、手写与化学分子式（`CC-OCR Doc`，800 图，10 子集）**：10 子集总均分 **`69.01%`**（原生支持化学分子式 SMILES）。
 - **长文档、物理退化与金融图表专项**：`olmOCR-Bench`（1,403 份 PDF）Macro **`80.75%`**、`Real5-OmniDocBench`（243 页）**`89.97%`**、`Wild-1,350` 综合 **`91.38%`**、`FinBlur-40` 数值 F1 **`93.02%`**、`FinChart-60`（图表插件）**`91.71%`**。
